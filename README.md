@@ -46,54 +46,6 @@ fills it in; if not, it is simply skipped:
 Because the sheet has no ID column, a record is identified by the combination
 of student + guardian + CPF (compared without accents, case or CPF punctuation).
 
-## Setup
-
-### 1. Requirements
-
-```
-pip install -r requirements.txt
-```
-
-### 2. Google Drive access
-
-1. Create a Google Cloud **service account** and download its JSON key.
-2. Share `cadastro.xlsx` on Drive with the service account's e-mail, as **Editor**.
-3. The file must be a real `.xlsx` stored on Drive (not a native Google Sheet).
-
-### 3. Secrets
-
-Create `.streamlit/secrets.toml` locally, or paste the same keys into the
-*Secrets* panel on Streamlit Community Cloud:
-
-```toml
-# Direct download URL used to READ the file (Drive "uc?export=download" link
-# or any URL that serves the .xlsx)
-GITHUB_RAW_URL = "https://drive.google.com/uc?export=download&id=<FILE_ID>"
-
-# Drive file id used to WRITE the file
-GDRIVE_FILE_ID = "<FILE_ID>"
-
-# The service-account JSON key, as a single string
-GDRIVE_SA_CREDENTIALS = '''
-{ "type": "service_account", "project_id": "...", ... }
-'''
-```
-
-> The key is called `GITHUB_RAW_URL` for compatibility with the reference app;
-> it does not have to point at GitHub.
-
-If `GDRIVE_FILE_ID` / `GDRIVE_SA_CREDENTIALS` are missing, the app shows a
-warning and **disables marking** (it never pretends to have saved).
-
-### 4. Run
-
-```
-streamlit run main.py
-```
-
-To deploy, point Streamlit Community Cloud at this repository with `main.py`
-as the entry point.
-
 ## Data-safety design
 
 Every write replaces the **entire** workbook on Drive, so a naive
@@ -132,10 +84,3 @@ against this:
 - Within a session, the data is cached for 5 minutes, so another operator's
   deliveries may take up to that long to appear (they cannot be double-marked
   or overwritten in the meantime).
-
-## Project layout
-
-```
-main.py            # the whole app (UI, search, Drive read/write)
-requirements.txt
-```
